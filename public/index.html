@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RPMC Infosolutions | P6 License Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="images/rpmc-logo.png" />
+  <link rel="stylesheet" href="style.css?v=20261214h" />
+</head>
+<body>
+<!-- Icons used across the site -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9zm-8-2a3 3 0 0 1 6 0v2H9zm4 10.7V19h-2v-1.3a2 2 0 1 1 2 0z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="currentColor" d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5zm0 11a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm0-6a2 2 0 1 0 2 2 2 2 0 0 0-2-2z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path fill="currentColor" d="M7 14a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm5.7-5A6 6 0 1 0 12.7 13H15v3h3v-3h3V9z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 10.4 3.5 2.1-.8 1.3L11 13V7h2z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path fill="currentColor" d="M7 7h11l-3-3 1.4-1.4L21.8 8l-5.4 5.4L15 12l3-3H7zm10 10H6l3 3-1.4 1.4L2.2 16l5.4-5.4L9 12l-3 3h11z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><path fill="currentColor" d="M9 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zM9 13c-3.3 0-7 1.6-7 4v2h14v-2c0-2.4-3.7-4-7-4zm8 0a7.4 7.4 0 0 0-1.7.2A4.6 4.6 0 0 1 18 17v2h4v-2c0-2.4-2.7-4-5-4z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5zm5 14.5a1 1 0 1 0 0 .01z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM9 12h8v2H9zm0 4h8v2H9z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h2v16h16v2H3zm4 10h3v5H7zm5-6h3v11h-3zm5 3h3v8h-3z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h7a3 3 0 0 1 3 3v15a2 2 0 0 0-2-2H4zm16 0h-4a3 3 0 0 0-1 .2V21a2 2 0 0 1 2-2h3z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path fill="currentColor" d="M11 3h2v9l3-3 1.4 1.4L12 15.8l-5.4-5.4L8 9l3 3zM4 18h16v2H4z"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h12v5H6zM4 8h16a2 2 0 0 1 2 2v7h-4v5H6v-5H2v-7a2 2 0 0 1 2-2zm4 8v4h8v-4z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path fill="currentColor" d="M12 6l7 7-1.4 1.4L13 9.8V20h-2V9.8l-4.6 4.6L5 13z"/></symbol>
+</svg>
+
+<!-- Header: logo + menu -->
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="#home" aria-label="RPMC Infosolutions home">
+      <img class="rpmc-logo" src="images/rpmc-logo.png" alt="RPMC Infosolutions" />
+      <span class="logo-text">RPMC<small>INFOSOLUTIONS</small></span>
+      <span class="brand-name">RPMC INFOSOLUTIONS<br />PRIVATE LIMITED</span>
+    </a>
+    <!-- Menu before login -->
+    <nav class="menu" id="menuPublic">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#products">Products</a><a href="https://www.rpmc.co.in" target="_blank" rel="noopener">Contact</a>
+      <span class="login-menu">
+        <button type="button" class="login-toggle" id="loginToggle" aria-haspopup="true" aria-expanded="false" aria-controls="loginPop">Login <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg></button>
+        <span class="login-pop hidden" id="loginPop" role="menu">
+          <button type="button" role="menuitem" data-login="admin"><svg><use href="#i-key"/></svg>Admin</button>
+          <button type="button" role="menuitem" data-login="client"><svg><use href="#i-user"/></svg>Client</button>
+        </span>
+      </span>
+    </nav>
+    <!-- Menu after login -->
+    <nav class="menu hidden" id="menuApp"></nav>
+    <div class="who hidden" id="whoBox">
+      <span id="whoName"></span>
+      <button class="btn small outline light" id="pwBtn" type="button">Change password</button>
+      <button class="btn small outline light" id="logoutBtn">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= PUBLIC HOME + LOGIN ================= -->
+<div id="publicView">
+  <section class="hero" id="heroBand"><span id="home" class="anchor"></span>
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <h1>Your Oracle Primavera P6 licenses, in one place</h1>
+        <p class="lead">See where every license is active, who is using it, how it moved from one user to another, and talk to the RPMC support team, all after one sign in.</p>
+        <div class="hero-badges">
+          <span><svg><use href="#i-check"/></svg>Live license status</span><span><svg><use href="#i-swap"/></svg>Full movement history</span><span><svg><use href="#i-chat"/></svg>Support chat</span>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="About RPMC Infosolutions">
+        <div class="hero-logo"><img src="images/rpmc-logo-big.png" alt="RPMC Infosolutions official logo" width="370" height="460" /></div>
+        <div class="hp-body">
+          <p class="hp-tag">Trusted Service Provider<br /><span>Project Intensive Industries</span></p>
+          <figure class="hp-gantt" aria-label="Project schedule illustration">
+            <div class="g-head"><span>P6 schedule</span><i></i><i></i><i></i></div>
+            <div class="g-row"><em>Plan</em><span class="g-bar b1"></span></div>
+            <div class="g-row"><em>Install</em><span class="g-bar b2"></span></div>
+            <div class="g-row"><em>Configure</em><span class="g-bar b3"></span></div>
+            <div class="g-row"><em>Go live</em><span class="g-bar b4"></span><span class="g-mile" aria-hidden="true"></span></div>
+            <span class="g-today" aria-hidden="true"></span>
+          </figure>
+          <ul class="hp-points">
+            <li><svg><use href="#i-key"/></svg>Oracle Primavera P6 · EPPM &amp; PPM</li>
+            <li><svg><use href="#i-swap"/></svg>Installation, re-installation &amp; shifting</li>
+            <li><svg><use href="#i-chat"/></svg>RPMC support team on live chat</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 240 10, 420 10, 640 45 S 1100 90, 1440 30 L1440 90 L0 90 Z" fill="#fff"/></svg>
+  </section>
+  <!-- Login popup: opened from Login > Admin / Client in the menu -->
+  <div class="modal login-modal hidden" id="loginModal" aria-hidden="true">
+    <div class="modal-bg" data-login-close></div>
+    <div class="login-modal-box" role="dialog" aria-modal="true" aria-label="Sign in">
+      <button type="button" class="login-x" data-login-close aria-label="Close">&times;</button>
+      <div class="login-stack" id="loginBox">
+          <div class="ls-part admin" id="adminPart">
+            <h2 id="adminHead"><svg class="hi"><use href="#i-key"/></svg>RPMC Admin Login</h2>
+        <form aria-labelledby="adminHead" class="stack-form" id="adminForm" data-role="admin" autocomplete="on">
+          <label for="aUser">Admin username</label>
+          <span class="field"><svg class="fi"><use href="#i-user"/></svg><input type="text" id="aUser" placeholder="e.g. rpmc" autocomplete="username" required /></span>
+          <label for="aPass">Password</label>
+          <span class="field"><svg class="fi"><use href="#i-lock"/></svg><input type="password" id="aPass" autocomplete="current-password" required /><button type="button" class="eye" data-eye="aPass" aria-label="Show password"><svg><use href="#i-eye"/></svg></button></span>
+          <button type="submit" class="btn primary">Sign in</button>
+          <p class="form-error" role="alert"></p>
+          <p class="demo-note" data-demo="admin"></p>
+          <button type="button" class="link-btn" data-forgot="admin">Forgot password?</button>
+        </form>
+        <form class="forgot-form hidden" id="adminForgot" novalidate>
+          <p class="muted small">A 6-digit code will be emailed to RPMC (sales@rpmc.co.in). It works for 10 minutes.</p>
+          <div class="fg-step1">
+            <label for="afUser">Admin username</label>
+            <input type="text" id="afUser" autocomplete="username" />
+            <button type="submit" class="btn primary" data-step="send">Email me a code</button>
+          </div>
+          <div class="fg-step2 hidden">
+            <label for="afCode">6-digit code from the email</label>
+            <input type="text" id="afCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+            <label for="afPass">New password</label>
+            <input type="password" id="afPass" autocomplete="new-password" />
+            <label for="afPass2">Type the new password again</label>
+            <input type="password" id="afPass2" autocomplete="new-password" />
+            <button type="submit" class="btn primary" data-step="reset">Set new password</button>
+          </div>
+          <p class="form-ok" role="status"></p>
+          <p class="form-error" role="alert"></p>
+          <button type="button" class="link-btn" data-forgot-back="admin">Back to sign in</button>
+        </form>
+          </div>
+          <div class="ls-part client" id="clientPart">
+            <h2 id="clientHead"><svg class="hi"><use href="#i-user"/></svg>Client Login</h2>
+        <form aria-labelledby="clientHead" class="stack-form" id="clientForm" data-role="client" autocomplete="on">
+          <label for="cUser">Company username</label>
+          <span class="field"><svg class="fi"><use href="#i-user"/></svg><input type="text" id="cUser" placeholder="e.g. gfl" autocomplete="username" required /></span>
+          <label for="cPass">Password</label>
+          <span class="field"><svg class="fi"><use href="#i-lock"/></svg><input type="password" id="cPass" autocomplete="current-password" required /><button type="button" class="eye" data-eye="cPass" aria-label="Show password"><svg><use href="#i-eye"/></svg></button></span>
+          <button type="submit" class="btn primary">Sign in</button>
+          <p class="form-error" role="alert"></p>
+          <p class="demo-note" data-demo="client"></p>
+          <button type="button" class="link-btn" data-forgot="client">Forgot password?</button>
+        </form>
+        <form class="forgot-form hidden" id="clientForgot" novalidate>
+          <p class="muted small">Your request goes to RPMC (sales@rpmc.co.in). RPMC will set a new password and contact you.</p>
+          <label for="cfUser">Company username</label>
+          <input type="text" id="cfUser" autocomplete="username" />
+          <label for="cfName">Your name</label>
+          <input type="text" id="cfName" autocomplete="name" />
+          <label for="cfContact">Your phone or email</label>
+          <input type="text" id="cfContact" autocomplete="email" />
+          <button type="submit" class="btn primary">Send request</button>
+          <p class="form-ok" role="status"></p>
+          <p class="form-error" role="alert"></p>
+          <button type="button" class="link-btn" data-forgot-back="client">Back to sign in</button>
+        </form>
+          </div>
+        </div>
+  
+    </div>
+  </div>
+
+
+  <div id="homeBands">
+  <section class="band" id="about">
+    <div class="wrap two">
+      <div>
+        <h2 class="title">What does RPMC Infosolutions stand for?</h2>
+        <p>We are a global project management service provider, and our focus is on building long-lasting customer relationships. This portal gives each of our clients a clear view of the Oracle Primavera P6 licenses we manage for them.</p>
+      </div>
+      <div>
+        <h3 class="sub">What we do</h3>
+        <ul class="ticks">
+          <li>Licenses optimization as per industries methodology</li>
+          <li>Project management solution deployment as per industry best practices</li>
+          <li>Support and training services</li>
+          <li>Professional services (resource allocation as per project needs)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="services">
+    <div class="wrap">
+      <h2 class="title center">Our services</h2>
+      <div class="cards3">
+        <article class="svc reveal"><div class="svc-ic"><svg><use href="#i-key"/></svg></div><h3>License consulting and auditing</h3><p>We track every P6 license, who holds it and where, so nothing is lost or double counted.</p></article>
+        <article class="svc reveal"><div class="svc-ic"><svg><use href="#i-swap"/></svg></div><h3>Professional services</h3><p>Installation, re-installation and shifting of licenses to new users and systems.</p></article>
+        <article class="svc reveal"><div class="svc-ic"><svg><use href="#i-chat"/></svg></div><h3>Managed support services</h3><p>Raise a query from this portal. Our team replies in the same chat.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="products">
+    <div class="wrap">
+      <p class="eyebrow center">From rpmc.co.in</p>
+      <h2 class="title center">Products and expertise</h2>
+      <div class="cards3">
+        <article class="prod reveal"><div class="prod-ic"><svg><use href="#i-doc"/></svg></div><h3>DMS</h3><p>Document management system for project documents.</p></article>
+        <article class="prod reveal"><div class="prod-ic"><svg><use href="#i-chart"/></svg></div><h3>PMS</h3><p>Project management system, including Oracle Primavera P6 deployment.</p></article>
+        <article class="prod reveal"><div class="prod-ic"><svg><use href="#i-book"/></svg></div><h3>Training</h3><p>BIM and project management training for your teams.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="features">
+    <div class="wrap">
+      <h2 class="title center">What you get in this portal</h2>
+      <div class="features">
+        <div class="feat reveal"><svg><use href="#i-check"/></svg><div><b>Live license status</b><p>Every Oracle UID with its current user and Active or Inactive status.</p></div></div>
+        <div class="feat reveal"><svg><use href="#i-grid"/></svg><div><b>Licenses counted right</b><p>Every license tracked accurately.</p></div></div>
+        <div class="feat reveal"><svg><use href="#i-swap"/></svg><div><b>Full movement history</b><p>Which license moved from whom to whom, and when.</p></div></div>
+        <div class="feat reveal"><svg><use href="#i-people"/></svg><div><b>Contact persons</b><p>IT support and P6 users with email, phone and UID.</p></div></div>
+        <div class="feat reveal"><svg><use href="#i-chat"/></svg><div><b>Support chat</b><p>Raise a query and get the RPMC reply in the same chat.</p></div></div>
+        <div class="feat reveal"><svg><use href="#i-shield"/></svg><div><b>Private and secure</b><p>Each company sees only its own data. Works on phone too.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</div>
+
+<!-- ================= APP (after login) ================= -->
+<div id="appView" class="hidden">
+  <section class="page-hero">
+    <div class="wrap page-hero-in">
+      <div>
+        <p class="kicker" id="pageKicker"></p>
+        <h1 id="pageTitle"></h1>
+        <p id="pageSub"></p>
+      </div>
+      <div class="viewing hidden" id="viewingBox">
+        <label for="companyPick">Viewing company</label>
+        <select id="companyPick"></select>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap app-main">
+    <div class="store-note hidden" id="storeNote"></div>
+    <!-- Admin: companies -->
+    <section id="page-companies" class="page hidden">
+      <div class="kpis" id="adminKpis"></div>
+      <div class="toolbar co-toolbar">
+        <input id="coSearch" type="search" placeholder="Search company name, ID, Oracle UID or contact..." aria-label="Search companies" />
+        <select id="coFilter" aria-label="Filter companies">
+          <option value="">All companies</option>
+          <option value="active">Has active licenses</option>
+          <option value="none">No active licenses</option>
+          <option value="queries">Has any queries</option>
+          <option value="open">Has open queries</option>
+          <option value="hold">Has queries on hold</option>
+          <option value="missing">Missing user type</option>
+        </select>
+        <select id="coSort" aria-label="Sort companies">
+          <option value="name">Sort: Name A to Z</option>
+          <option value="name-desc">Sort: Name Z to A</option>
+          <option value="total">Sort: Most licenses</option>
+          <option value="active">Sort: Most active</option>
+          <option value="total_q">Sort: Most queries received</option>
+          <option value="queries">Sort: Most open queries</option>
+        </select>
+        <div class="add-menu admin-only hidden">
+          <button type="button" class="add-ic only-ic" data-add-toggle aria-haspopup="menu" aria-expanded="false" title="Add license"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg><span class="add-ic-txt">Add license</span></button>
+          <div class="add-pop hidden" role="menu">
+            <button type="button" role="menuitem" data-add-entry="new"><b>New</b><span>A brand-new license (new UID)</span></button>
+            <button type="button" role="menuitem" data-add-entry="existing"><b>Existing</b><span>Re-install or update a UID you already have</span></button>
+            <button type="button" role="menuitem" data-add-entry="shifting"><b>Shifting</b><span>Move a license to another user</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="company-cards" id="companyCards"></div>
+    </section>
+
+    <!-- Overview -->
+    <section id="page-overview" class="page hidden">
+      <div class="kpis" id="kpis"></div>
+      <div id="alertBox"></div>
+      <div class="cols two-col">
+        <div class="panel prod-card"><div class="panel-head"><h3>License by product</h3></div><div id="licByProduct"></div></div>
+        <div class="panel prod-card"><div class="panel-head"><h3>Usage by product</h3></div><div id="useByProduct"></div></div>
+      </div>
+      <div class="cols">
+        <div class="panel"><h3>Jobs per financial year</h3><div id="byFY" class="bars"></div></div>
+        <div class="panel"><h3>Jobs by type</h3><div id="byType" class="bars"></div></div>
+        <div class="panel"><h3>Support queries</h3><div id="tkSummary" class="bars"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Latest license moves</h3><a href="#history" class="link">See all</a></div>
+        <ol class="moves" id="recentMoves"></ol>
+      </div>
+    </section>
+
+    <!-- Licenses -->
+    <section id="page-licenses" class="page hidden">
+      <div class="toolbar">
+        <input id="licSearch" type="search" placeholder="Search UID, user, email, server..." aria-label="Search licenses" />
+        <select id="licStatus" aria-label="Status"><option value="">All status</option><option>Active</option><option>Inactive</option></select>
+        <select id="licProduct" aria-label="Product"><option value="">All products</option></select>
+        <span class="count" id="licCount"></span>
+        <div class="add-menu admin-only hidden">
+          <button type="button" class="add-ic" data-add-toggle aria-haspopup="menu" aria-expanded="false" title="Add license"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg><span class="add-ic-txt">Add license</span></button>
+          <div class="add-pop hidden" role="menu">
+            <button type="button" role="menuitem" data-add-entry="new"><b>New</b><span>A brand-new license (new UID)</span></button>
+            <button type="button" role="menuitem" data-add-entry="existing"><b>Existing</b><span>Re-install or update a UID you already have</span></button>
+            <button type="button" role="menuitem" data-add-entry="shifting"><b>Shifting</b><span>Move a license to another user</span></button>
+          </div>
+        </div>
+        <button class="btn small ghost-btn" data-export="lic"><svg><use href="#i-download"/></svg>Excel (CSV)</button>
+        <button class="btn small ghost-btn" data-print><svg><use href="#i-print"/></svg>Print</button>
+      </div>
+      <div class="table-card"><div class="scroll"><table class="grid" id="licTable"></table></div></div>
+      <p class="muted small">Click any row to see every detail and the full history of that license.</p>
+    </section>
+
+    <!-- History -->
+    <section id="page-history" class="page hidden">
+      <div class="toolbar">
+        <input id="histSearch" type="search" placeholder="Search UID, user, request ID, notes..." aria-label="Search history" />
+        <select id="histStatus" aria-label="Status"><option value="">All status</option><option>Active</option><option>Inactive</option></select>
+        <select id="histFY" aria-label="Financial year"><option value="">All years</option></select>
+        <span class="count" id="histCount"></span>
+        <div class="add-menu admin-only hidden">
+          <button type="button" class="add-ic" data-add-toggle aria-haspopup="menu" aria-expanded="false" title="Add license"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg><span class="add-ic-txt">Add license</span></button>
+          <div class="add-pop hidden" role="menu">
+            <button type="button" role="menuitem" data-add-entry="new"><b>New</b><span>A brand-new license (new UID)</span></button>
+            <button type="button" role="menuitem" data-add-entry="existing"><b>Existing</b><span>Re-install or update a UID you already have</span></button>
+            <button type="button" role="menuitem" data-add-entry="shifting"><b>Shifting</b><span>Move a license to another user</span></button>
+          </div>
+        </div>
+        <button class="btn small ghost-btn" data-export="hist"><svg><use href="#i-download"/></svg>Excel (CSV)</button>
+        <button class="btn small ghost-btn" data-print><svg><use href="#i-print"/></svg>Print</button>
+      </div>
+      <div class="table-card"><div class="scroll"><table class="grid" id="histTable"></table></div></div>
+      <p class="muted small">Active = this user has the license now. Inactive = the license later moved to someone else. Scroll sideways to see every column, or click a row.</p>
+    </section>
+
+    <!-- Contacts -->
+    <section id="page-contacts" class="page hidden">
+      <div class="toolbar">
+        <input id="conSearch" type="search" placeholder="Search name, email, phone, UID..." aria-label="Search contacts" />
+        <select id="conRole" aria-label="Role"><option value="">All roles</option><option>IT Support</option><option>P6 User</option></select>
+        <span class="count" id="conCount"></span>
+        <button class="btn small ghost-btn" data-export="con"><svg><use href="#i-download"/></svg>Excel (CSV)</button>
+        <button class="btn small ghost-btn" data-print><svg><use href="#i-print"/></svg>Print</button>
+      </div>
+      <div class="people" id="people"></div>
+    </section>
+
+    <!-- Support -->
+    <section id="page-support" class="page hidden">
+      <div class="kpis q-kpis" id="qKpis"></div>
+      <div class="panel q-byco hidden" id="qByCoCard">
+        <div class="panel-head"><h3>Queries received by company</h3><span class="muted small">Click a company to see only its queries</span></div>
+        <div class="scroll"><table class="grid q-table" id="qByCo"></table></div>
+      </div>
+      <div class="toolbar">
+        <input id="tkSearch" type="search" placeholder="Search query ID, description, person or remark..." aria-label="Search queries" />
+        <select id="tkStatus" aria-label="Query status"><option value="">All queries</option><option>Open</option><option>Closed</option><option>Hold</option></select>
+        <select id="tkCompany" class="hidden" aria-label="Company"><option value="">All companies</option></select>
+        <span class="count" id="tkCount"></span>
+        <button class="btn primary small" id="newQueryBtn">New query</button>
+      </div>
+      <div class="support">
+        <div class="tk-list" id="tkList"></div>
+        <div class="tk-view" id="tkView"></div>
+      </div>
+
+      <div class="remarks-head">
+        <div><h2>Remarks</h2><p class="muted" id="rmSub">Every query with RPMC's remark on how it was handled</p></div>
+        <div class="toolbar-mini">
+          <button class="btn small ghost-btn" data-export="rem"><svg><use href="#i-download"/></svg>Excel (CSV)</button>
+          <button class="btn small ghost-btn" data-print><svg><use href="#i-print"/></svg>Print</button>
+        </div>
+      </div>
+      <div class="table-card"><div class="scroll"><table class="grid rem-table" id="remTable"></table></div></div>
+    </section>
+  </main>
+</div>
+
+<!-- Footer (same idea as rpmc.co.in) -->
+<footer class="foot foot-min">
+  <div class="wrap foot-min-in">
+    <div class="foot-logo"><img class="rpmc-logo" src="images/rpmc-logo.png" alt="RPMC Infosolutions" /><span class="logo-text">RPMC<small>INFOSOLUTIONS</small></span></div>
+    <div class="copy">© RPMC INFOSOLUTIONS Private Limited · All rights reserved</div>
+  </div>
+</footer>
+
+<!-- Floating chat button + chat window -->
+<button class="chat-fab hidden" id="chatFab" aria-label="Open support chat">
+  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm3 6v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2z"/></svg>
+  <span class="fab-badge hidden" id="fabBadge"></span>
+</button>
+<div class="chat hidden" id="chat" role="dialog" aria-label="RPMC support chat">
+  <div class="chat-head">
+    <button class="chat-back hidden" id="chatBack" aria-label="Back">&larr;</button>
+    <div><b id="chatTitle">RPMC Support</b><span id="chatSub">We reply Mon – Sat, 9 am – 6 pm</span></div>
+    <button class="chat-x" id="chatClose" aria-label="Close chat">&times;</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <form class="chat-input" id="chatForm">
+    <textarea id="chatText" rows="1" placeholder="Type a message..." aria-label="Message"></textarea>
+    <button class="btn primary small" type="submit">Send</button>
+  </form>
+</div>
+
+<!-- Detail drawer (opens when you click a row) -->
+<div id="drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-box">
+    <div class="drawer-head"><h2 id="drawerTitle"></h2><button class="btn small outline" data-close>Close</button></div>
+    <div id="drawerBody"></div>
+  </div>
+</div>
+
+<!-- Add / edit one license entry (RPMC admin). Every field = one column of the Excel license sheet. -->
+<div id="entryModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <div class="modal-bg" data-entry-close></div>
+  <form class="modal-box" id="entryForm" novalidate>
+    <div class="modal-head">
+      <div><h2 id="entryTitle">Add license entry</h2><p class="muted small" id="entrySub">Fill the same columns as your Excel license sheet. Fields with * are required.</p></div>
+      <button type="button" class="btn small outline" data-entry-close>Close</button>
+    </div>
+    <div class="modal-body" id="entryFields"></div>
+    <div class="form-error" id="entryError" role="alert"></div>
+    <div class="modal-foot">
+      <label class="check"><input type="checkbox" id="entryCloseOlder" checked /> When this entry is Active, mark older entries of the same UID as Inactive</label>
+      <div class="modal-actions">
+        <span id="entryDeleteBox"></span>
+        <button type="button" class="btn outline" data-entry-close>Cancel</button>
+        <button type="submit" class="btn primary" id="entrySave">Save entry</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="Back to top"><svg><use href="#i-up"/></svg></button>
+
+<!-- Change password (signed-in user) / Reset a company's password (RPMC admin) -->
+<div class="modal hidden" id="pwModal" aria-hidden="true">
+  <div class="modal-bg" data-pw-close></div>
+  <form class="pw-box" id="pwForm" novalidate role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <button type="button" class="login-x" data-pw-close aria-label="Close">&times;</button>
+    <h2 id="pwTitle">Change password</h2>
+    <p class="muted small" id="pwSub">Use at least 8 characters with letters and numbers.</p>
+    <div id="pwCurrentBox"><label for="pwCurrent">Current password</label><input type="password" id="pwCurrent" autocomplete="current-password" /></div>
+    <label for="pwNew">New password</label><input type="password" id="pwNew" autocomplete="new-password" />
+    <label for="pwNew2">Type the new password again</label><input type="password" id="pwNew2" autocomplete="new-password" />
+    <p class="form-error" role="alert"></p>
+    <div class="pw-actions"><button type="button" class="btn outline" data-pw-close>Cancel</button><button type="submit" class="btn primary" id="pwSave">Save password</button></div>
+  </form>
+</div>
+<script src="portal-core.js?v=20261214h"></script>
+<script src="app.js?v=20261214h"></script>
+</body>
+</html>
